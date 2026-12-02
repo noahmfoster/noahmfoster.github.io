@@ -9,11 +9,16 @@ sections:
     title: "Skiing"
     subtitle: "Backcountry touring, couloirs, and winter peaks."
     items:
+      - file: "IMG_1430.jpg"
+        alt: "Climbing a steep granite couloir with skis strapped to pack overlooking a frozen alpine lake and Sierra peaks"
+        wide: true
+      - file: "IMG_1465.jpg"
+        alt: "Standing on a bluebird alpine ridge with skis on pack above snowy Sierra peaks"
+      - file: "IMG_1558.jpg"
+        alt: "Crossing a frozen alpine lake beneath a snow-covered granite headwall and couloir"
       - file: "IMG_5565.jpg"
         alt: "Golden-hour sunburst through pine trees along a snowy skin track"
         wide: true
-      - file: "IMG_5636.jpg"
-        alt: "Bootpacking up a steep granite couloir with skis on pack overlooking a frozen alpine lake and Sierra peaks"
       - file: "IMG_3482.jpg"
         alt: "Standing on a winter summit with crampons and ice axe overlooking snow-covered mountains"
       - file: "IMG_4148.jpg"
