@@ -12,18 +12,20 @@ sections:
       - file: "IMG_5565.jpg"
         alt: "Golden-hour sunburst through pine trees along a snowy skin track"
         wide: true
+      - file: "IMG_5636.jpg"
+        alt: "Bootpacking up a steep granite couloir with skis on pack overlooking a frozen alpine lake and Sierra peaks"
       - file: "IMG_3482.jpg"
         alt: "Standing on a winter summit with crampons and ice axe overlooking snow-covered mountains"
       - file: "IMG_4148.jpg"
         alt: "Roped into a steep rocky snow couloir under clear blue skies"
-      - file: "IMG_2703.jpg"
-        alt: "Bluebird alpine ridge looking across a snow-covered mountain range"
-        wide: true
-      - file: "IMG_5745.jpg"
-        alt: "Skier standing on a snowy ridge overlooking forested slopes and Lake Tahoe"
-        wide: true
       - file: "IMG_2232.jpg"
         alt: "Snowy alpine peak framed by conifers under a deep blue sky"
+      - file: "IMG_2703.jpg"
+        alt: "Bluebird alpine ridge looking across a snow-covered mountain range"
+        half: true
+      - file: "IMG_5745.jpg"
+        alt: "Skier standing on a snowy ridge overlooking forested slopes and Lake Tahoe"
+        half: true
       - file: "IMG_5065.jpg"
         alt: "Backcountry ski tips and poles on a misty forest skin track"
       - file: "IMG_4119.jpg"
