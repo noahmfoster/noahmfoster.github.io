@@ -1,0 +1,184 @@
+{{ define "main" }}
+<article class="post-single nf-adventures-page">
+  <header class="post-header nf-adventures-header">
+    {{- with .Params.eyebrow }}
+    <p class="nf-eyebrow">{{ . }}</p>
+    {{- end }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p class="nf-article-lead">
+      When I’m not modeling neural populations, I spend as much time outside as I can—backcountry skiing, backpacking, and cycling.
+    </p>
+    <div class="nf-adv-tabs" role="tablist" aria-label="Filter adventures by activity">
+      <button type="button" class="nf-adv-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      {{- range .Params.sections }}
+      <button type="button" class="nf-adv-tab" data-filter="{{ .id }}" role="tab" aria-selected="false">{{ .title }}</button>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="nf-adv-sections">
+    {{- range .Params.sections }}
+    {{- $secId := .id -}}
+    {{- $items := .items | default (slice) -}}
+    {{- $dirPath := printf "static/adventures/%s" $secId -}}
+    {{- $listed := slice -}}
+    {{- range $items }}
+      {{- $listed = $listed | append .file -}}
+    {{- end }}
+
+    {{- /* Auto-discover any extra media files placed directly into static/adventures/<section>/ */ -}}
+    {{- $extraFiles := slice -}}
+    {{- if fileExists $dirPath }}
+      {{- range readDir $dirPath }}
+        {{- if not .IsDir }}
+          {{- $ext := lower (path.Ext .Name) -}}
+          {{- if and (in (slice ".jpg" ".jpeg" ".png" ".webp" ".mp4" ".mov") $ext) (not (in $listed .Name)) }}
+            {{- $extraFiles = $extraFiles | append .Name -}}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+
+    {{- $totalCount := add (len $items) (len $extraFiles) -}}
+    <section class="nf-adv-section" id="{{ $secId }}" data-section="{{ $secId }}">
+      <div class="nf-adv-section-head">
+        <div>
+          <h2 class="nf-section-title">{{ .title }}</h2>
+          {{- with .subtitle }}
+          <p class="nf-section-sub">{{ . }}</p>
+          {{- end }}
+        </div>
+        {{- if gt $totalCount 0 }}
+        <span class="nf-badge">{{ $totalCount }} {{ if eq $totalCount 1 }}item{{ else }}items{{ end }}</span>
+        {{- end }}
+      </div>
+
+      {{- if gt $totalCount 0 }}
+      <div class="nf-gallery-grid">
+        {{- range $items }}
+          {{- $src := printf "/adventures/%s/%s" $secId .file -}}
+          {{- $isVideo := or (eq .type "video") (in (slice ".mp4" ".mov") (lower (path.Ext .file))) -}}
+          <figure class="nf-gallery-item{{ if .wide }} nf-gallery-wide{{ else if .half }} nf-gallery-half{{ end }}{{ if $isVideo }} nf-gallery-video{{ end }}">
+            {{- if $isVideo }}
+            <video controls playsinline preload="metadata" aria-label="{{ .alt | default .file }}">
+              <source src="{{ $src }}" type="video/mp4">
+            </video>
+            {{- else }}
+            <button type="button" class="nf-gallery-trigger" data-lightbox-src="{{ $src }}" data-lightbox-alt="{{ .alt | default "" }}" aria-label="View full photo: {{ .alt | default .file }}">
+              <img src="{{ $src }}" alt="{{ .alt | default "" }}" loading="lazy" />
+            </button>
+            {{- end }}
+            {{- with .caption }}
+            <figcaption>{{ . }}</figcaption>
+            {{- end }}
+          </figure>
+        {{- end }}
+
+        {{- range $extraFiles }}
+          {{- $src := printf "/adventures/%s/%s" $secId . -}}
+          {{- $isVideo := in (slice ".mp4" ".mov") (lower (path.Ext .)) -}}
+          <figure class="nf-gallery-item{{ if $isVideo }} nf-gallery-video{{ end }}">
+            {{- if $isVideo }}
+            <video controls playsinline preload="metadata" aria-label="{{ . }}">
+              <source src="{{ $src }}" type="video/mp4">
+            </video>
+            {{- else }}
+            <button type="button" class="nf-gallery-trigger" data-lightbox-src="{{ $src }}" data-lightbox-alt="{{ $secId }}" aria-label="View full photo">
+              <img src="{{ $src }}" alt="{{ $secId }}" loading="lazy" />
+            </button>
+            {{- end }}
+          </figure>
+        {{- end }}
+      </div>
+      {{- else }}
+      <div class="nf-gallery-empty">
+        <p>{{ .empty | default "Photos coming soon." }}</p>
+      </div>
+      {{- end }}
+    </section>
+    {{- end }}
+  </div>
+</article>
+
+<!-- Lightbox modal -->
+<div class="nf-lightbox" id="nf-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="nf-lightbox-close" aria-label="Close">&times;</button>
+  <button type="button" class="nf-lightbox-nav nf-lightbox-prev" aria-label="Previous photo">&#8249;</button>
+  <figure class="nf-lightbox-stage">
+    <img src="" alt="" id="nf-lightbox-img" />
+    <figcaption id="nf-lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="nf-lightbox-nav nf-lightbox-next" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+(function () {
+  // Category filter tabs
+  const tabs = Array.from(document.querySelectorAll('.nf-adv-tab'));
+  const sections = Array.from(document.querySelectorAll('.nf-adv-section'));
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.filter;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      sections.forEach((sec) => {
+        sec.hidden = target !== 'all' && sec.dataset.section !== target;
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('nf-lightbox');
+  const lbImg = document.getElementById('nf-lightbox-img');
+  const lbCap = document.getElementById('nf-lightbox-caption');
+  const triggers = Array.from(document.querySelectorAll('.nf-gallery-trigger'));
+  let currentIdx = -1;
+
+  function visibleTriggers() {
+    return triggers.filter((el) => !el.closest('.nf-adv-section').hidden);
+  }
+
+  function showAt(idx) {
+    const list = visibleTriggers();
+    if (!list.length) return;
+    currentIdx = ((idx % list.length) + list.length) % list.length;
+    const btn = list[currentIdx];
+    lbImg.src = btn.dataset.lightboxSrc;
+    lbImg.alt = btn.dataset.lightboxAlt || '';
+    const figcap = btn.closest('figure').querySelector('figcaption');
+    lbCap.textContent = figcap ? figcap.textContent : '';
+    lbCap.hidden = !lbCap.textContent;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const list = visibleTriggers();
+      showAt(list.indexOf(btn));
+    });
+  });
+
+  lightbox.querySelector('.nf-lightbox-close').addEventListener('click', closeLb);
+  lightbox.querySelector('.nf-lightbox-prev').addEventListener('click', () => showAt(currentIdx - 1));
+  lightbox.querySelector('.nf-lightbox-next').addEventListener('click', () => showAt(currentIdx + 1));
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLb();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showAt(currentIdx - 1);
+    if (e.key === 'ArrowRight') showAt(currentIdx + 1);
+  });
+})();
+</script>
+{{ end }}

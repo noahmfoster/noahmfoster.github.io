@@ -3,24 +3,24 @@ locale = 'en-us'
 title = 'Noah Foster'
 theme = ["github.com/adityatelange/hugo-PaperMod"]
 
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
 [params]
   author = "Noah Foster"
-  description = "Graduate student in Statistics at Columbia University"
+  description = "Noah Foster — Computational & theoretical neuroscience researcher at Columbia University's Center for Theoretical Neuroscience. Probabilistic machine learning, neural population modeling, and representation geometry."
   defaultTheme = "auto"
   ShowShareButtons = false
   ShowReadingTime = false
   ShowBreadCrumbs = false
+  ShowPostNavLinks = false
+  hideMeta = true
+  disableSpecial1stPost = true
 
-[params.profileMode]
-  enabled = true
-  title = "Noah Foster"
-  subtitle = "M.A. Statistics @ Columbia · ML, NLP & Statistics Research"
-  imageUrl = "/img/avatar.jpg"
-  imageAlt = "Noah Foster"
-
-  [[params.profileMode.buttons]]
-    name = "Adventures"
-    url = "/adventures/"
+  [params.assets]
+    disableHLJS = true
 
 [[params.socialIcons]]
   name = "github"
@@ -35,11 +35,26 @@ theme = ["github.com/adityatelange/hugo-PaperMod"]
   url = "mailto:n.foster@columbia.edu"
 
 [[menus.main]]
-  name = "Adventures"
-  url = "/adventures/"
+  name = "Research"
+  url = "/research/"
   weight = 10
 
 [[menus.main]]
-  name = "Resume"
-  url = "/resume/"
+  name = "NeuroFlow"
+  url = "/research/neuroflow/"
   weight = 20
+
+[[menus.main]]
+  name = "Teaching"
+  url = "/#teaching"
+  weight = 30
+
+[[menus.main]]
+  name = "Adventures"
+  url = "/adventures/"
+  weight = 35
+
+[[menus.main]]
+  name = "CV"
+  url = "/cv/"
+  weight = 40

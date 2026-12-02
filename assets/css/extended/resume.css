@@ -25,8 +25,11 @@
   color: var(--theme);
 }
 
-.resume-embed object {
+.resume-embed object,
+.resume-embed iframe {
   display: block;
+  width: 100%;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 10px;
+  background: var(--nf-surface);
 }

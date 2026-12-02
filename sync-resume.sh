@@ -2,13 +2,18 @@
 set -euo pipefail
 
 SITE_DIR="$(cd "$(dirname "$0")" && pwd)"
-RESUME_SRC="/Users/noah/Documents/personal/resume/resume.pdf"
-RESUME_DEST="$SITE_DIR/static/resume.pdf"
+CV_PRIMARY="/Users/noah/Desktop/Applications/resume2p/resume_noah_foster.pdf"
+CV_FALLBACK="/Users/noah/Documents/personal/resume/resume.pdf"
 
-if [[ ! -f "$RESUME_SRC" ]]; then
-  echo "sync-resume: source not found at $RESUME_SRC" >&2
+if [[ -f "$CV_PRIMARY" ]]; then
+  SRC="$CV_PRIMARY"
+elif [[ -f "$CV_FALLBACK" ]]; then
+  SRC="$CV_FALLBACK"
+else
+  echo "sync-resume: no source CV found" >&2
   exit 1
 fi
 
-cp -p "$RESUME_SRC" "$RESUME_DEST"
-echo "sync-resume: copied resume.pdf → static/resume.pdf"
+cp -p "$SRC" "$SITE_DIR/static/cv.pdf"
+cp -p "$SRC" "$SITE_DIR/static/resume.pdf"
+echo "sync-resume: copied $(basename "$SRC") → static/cv.pdf and static/resume.pdf"

@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="post-single nf-cv-page">
+  <header class="post-header nf-cv-header">
+    <div>
+      <p class="nf-eyebrow">Curriculum Vitae</p>
+      <h1 class="post-title">Noah Foster</h1>
+      {{- with os.Stat "static/cv.pdf" }}
+      <p class="resume-updated">Last updated {{ .ModTime.Format "January 2, 2006" }}</p>
+      {{- end }}
+    </div>
+    <div class="nf-cv-actions">
+      <a href="/cv.pdf" download="Noah_Foster_CV.pdf" class="nf-btn nf-btn-primary">Download PDF</a>
+      <a href="/cv.pdf" target="_blank" rel="noopener" class="nf-btn">Open in New Tab</a>
+    </div>
+  </header>
+
+  <div class="resume-embed">
+    <iframe src="/cv.pdf#view=FitH" title="Noah Foster Curriculum Vitae" width="100%" height="960">
+      <div class="nf-pdf-fallback">
+        <p>Inline PDF preview is not supported in this browser.</p>
+        <p><a href="/cv.pdf" download="Noah_Foster_CV.pdf" class="nf-btn nf-btn-primary">Download CV (PDF)</a></p>
+      </div>
+    </iframe>
+  </div>
+
+  {{- if .Content }}
+  <div class="post-content nf-cv-summary">
+    {{ .Content }}
+  </div>
+  {{- end }}
+</article>
+{{ end }}

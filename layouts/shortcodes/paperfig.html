@@ -1,0 +1,12 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default (.Get "caption") -}}
+{{- $caption := .Get "caption" -}}
+{{- $width := .Get "width" -}}
+<figure class="nf-paper-fig"{{ with $width }} style="max-width: {{ . }};"{{ end }}>
+  <div class="nf-paper-fig-frame">
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" />
+  </div>
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

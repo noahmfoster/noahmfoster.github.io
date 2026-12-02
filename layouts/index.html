@@ -1,0 +1,322 @@
+{{ define "main" }}
+<div class="nf-home">
+
+  <!-- HERO -->
+  <section class="nf-hero">
+    <div class="nf-hero-copy">
+      <p class="nf-eyebrow">Computational &amp; Theoretical Neuroscience · Columbia University</p>
+      <h1 class="nf-name">Noah Foster</h1>
+      <p class="nf-lead">
+        I build probabilistic and generative models to understand what computations make animals intelligent—and how stochastic spiking circuits actually carry them out.
+      </p>
+      <p class="nf-bio">
+        I am a Research Assistant with <a href="https://sites.stat.columbia.edu/liam/" target="_blank" rel="noopener">Liam Paninski</a> at Columbia University’s <a href="https://ctn.zuckermaninstitute.columbia.edu/" target="_blank" rel="noopener">Center for Theoretical Neuroscience</a> (Zuckerman Institute) and an Honors M.A. student in Statistics at Columbia (December 2026). Previously, I modeled familial frontotemporal dementia progression with <a href="https://profiles.ucsf.edu/john.kornak" target="_blank" rel="noopener">John Kornak</a> at UCSF’s Memory and Aging Center and earned dual B.S. degrees in Mathematics–Computer Science (Honors) and Applied Mathematics at Brown University, where I worked on representation geometry and interpretability with <a href="https://research.google/people/106265/" target="_blank" rel="noopener">Ellie Pavlick</a> and theoretical statistics with <a href="https://jonathandroth.github.io/" target="_blank" rel="noopener">Jonathan Roth</a>.
+      </p>
+
+      <div class="nf-actions">
+        <a href="/research/" class="nf-btn nf-btn-primary">Research</a>
+        <a href="/cv/" class="nf-btn">CV</a>
+        <a href="/papers/neuroflow_neurips_2026.pdf" class="nf-btn">NeuroFlow PDF</a>
+        <a href="https://openreview.net/forum?id=FyEqsqyx4q" target="_blank" rel="noopener" class="nf-btn">OpenReview</a>
+        <a href="https://github.com/noahmfoster" target="_blank" rel="noopener" class="nf-btn nf-btn-subtle">GitHub</a>
+        <a href="https://www.linkedin.com/in/noah-foster-92b156133" target="_blank" rel="noopener" class="nf-btn nf-btn-subtle">LinkedIn</a>
+        <a href="mailto:n.foster@columbia.edu" class="nf-btn nf-btn-subtle">n.foster@columbia.edu</a>
+      </div>
+    </div>
+
+    <div class="nf-hero-visual">
+      {{- if fileExists "static/img/avatar.jpg" }}
+      <figure class="nf-portrait-card">
+        <img src="/img/avatar.jpg" alt="Noah Foster" class="nf-portrait" />
+      </figure>
+      {{- else }}
+      <a href="/research/neuroflow/" class="nf-simplex-card" aria-label="Explore NeuroFlow: categorical flow matching on the neural spike-count simplex">
+        <svg viewBox="0 0 320 270" class="nf-simplex-svg" role="img" aria-label="Schematic of categorical flow matching over neural spike counts on a probability simplex paired with a multi-neuron spike raster">
+          <defs>
+            <linearGradient id="simplexFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--nf-accent)" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="var(--nf-warm)" stop-opacity="0.08"/>
+            </linearGradient>
+            <marker id="flowArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--nf-warm)"/>
+            </marker>
+            <marker id="flowArrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--nf-accent)"/>
+            </marker>
+          </defs>
+
+          <!-- Subtle neural raster backdrop across top -->
+          <g class="nf-raster-lines" opacity="0.32" stroke="var(--nf-accent)" stroke-width="1.4" stroke-linecap="round">
+            <line x1="28" y1="22" x2="28" y2="30"/><line x1="43" y1="22" x2="43" y2="30"/><line x1="47" y1="22" x2="47" y2="30"/><line x1="78" y1="22" x2="78" y2="30"/><line x1="112" y1="22" x2="112" y2="30"/><line x1="215" y1="22" x2="215" y2="30"/><line x1="246" y1="22" x2="246" y2="30"/><line x1="282" y1="22" x2="282" y2="30"/>
+            <line x1="34" y1="35" x2="34" y2="43"/><line x1="75" y1="35" x2="75" y2="43"/><line x1="79" y1="35" x2="79" y2="43"/><line x1="212" y1="35" x2="212" y2="43"/><line x1="217" y1="35" x2="217" y2="43"/><line x1="264" y1="35" x2="264" y2="43"/><line x1="291" y1="35" x2="291" y2="43"/>
+            <line x1="22" y1="48" x2="22" y2="56"/><line x1="56" y1="48" x2="56" y2="56"/><line x1="77" y1="48" x2="77" y2="56"/><line x1="242" y1="48" x2="242" y2="56"/><line x1="247" y1="48" x2="247" y2="56"/><line x1="274" y1="48" x2="274" y2="56"/>
+          </g>
+
+          <!-- Probability simplex triangle -->
+          <polygon points="160,52 54,218 266,218" fill="url(#simplexFill)" stroke="var(--nf-accent)" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Internal simplex barycentric gridlines -->
+          <line x1="107" y1="135" x2="213" y2="135" stroke="var(--nf-accent)" stroke-opacity="0.16" stroke-dasharray="3 3"/>
+          <line x1="160" y1="52" x2="160" y2="218" stroke="var(--nf-accent)" stroke-opacity="0.14" stroke-dasharray="3 3"/>
+
+          <!-- Secondary coupled trajectories -->
+          <path d="M 142 152 Q 120 176 66 212" fill="none" stroke="var(--nf-accent)" stroke-width="1.5" stroke-opacity="0.65" marker-end="url(#flowArrowBlue)"/>
+          <path d="M 168 138 Q 166 105 161 65" fill="none" stroke="var(--nf-accent)" stroke-width="1.5" stroke-opacity="0.55" marker-end="url(#flowArrowBlue)"/>
+
+          <!-- Primary highlighted flow trajectory -->
+          <path d="M 152 154 C 176 172, 212 192, 254 213" fill="none" stroke="var(--nf-warm)" stroke-width="2.6" stroke-linecap="round" marker-end="url(#flowArrow)" class="nf-flow-path"/>
+
+          <!-- Interior noise points -->
+          <circle cx="152" cy="154" r="4.5" fill="var(--nf-surface)" stroke="var(--nf-warm)" stroke-width="2.2"/>
+          <circle cx="142" cy="152" r="3" fill="var(--nf-surface)" stroke="var(--nf-accent)" stroke-width="1.6"/>
+          <circle cx="168" cy="138" r="3" fill="var(--nf-surface)" stroke="var(--nf-accent)" stroke-width="1.6"/>
+
+          <!-- Simplex vertices -->
+          <circle cx="160" cy="52" r="4.5" fill="var(--nf-accent)"/>
+          <circle cx="54" cy="218" r="4.5" fill="var(--nf-accent)"/>
+          <circle cx="266" cy="218" r="5.5" fill="var(--nf-warm)"/>
+
+          <!-- Labels -->
+          <text x="160" y="38" text-anchor="middle" class="nf-svg-label">P(2+ spikes)</text>
+          <text x="54" y="238" text-anchor="middle" class="nf-svg-label">P(0 spikes)</text>
+          <text x="266" y="238" text-anchor="middle" class="nf-svg-label nf-svg-label-warm">P(1 spike)</text>
+          <text x="92" y="132" text-anchor="end" class="nf-svg-note">x<tspan dy="2.5" font-size="8">0</tspan><tspan dy="-2.5"> ~ Dir(1)</tspan></text>
+          <text x="236" y="162" text-anchor="start" class="nf-svg-note nf-svg-label-warm">v<tspan dy="2.5" font-size="8">θ</tspan><tspan dy="-2.5">(x</tspan><tspan dy="2.5" font-size="8">t</tspan><tspan dy="-2.5">, t)</tspan></text>
+        </svg>
+        <div class="nf-simplex-caption">
+          <span class="nf-simplex-tag">NeuroFlow · NeurIPS 2026 NeurReps</span>
+          <span>Joint categorical flow matching over population spike counts →</span>
+        </div>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="nf-section nf-news-section" aria-label="Recent updates">
+    <h2 class="nf-section-label">Highlights</h2>
+    <ul class="nf-news-list">
+      <li>
+        <span class="nf-news-date">2026</span>
+        <span>Single-author workshop poster <a href="/research/neuroflow/"><strong>NeuroFlow: Joint Categorical Flow Matching for Neural Population Activity</strong></a> accepted to the <strong>NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (NeurReps)</strong>, Findings Track (<a href="https://openreview.net/forum?id=FyEqsqyx4q" target="_blank" rel="noopener">OpenReview</a> · <a href="/papers/neuroflow_neurips_2026.pdf">PDF</a>).</span>
+      </li>
+      <li>
+        <span class="nf-news-date">Dec 2026</span>
+        <span>Completing the Honors M.A. in Statistics at Columbia University while continuing neural population modeling research in the Center for Theoretical Neuroscience.</span>
+      </li>
+      <li>
+        <span class="nf-news-date">Jan 2026</span>
+        <span>Joined Liam Paninski’s group at Columbia’s Center for Theoretical Neuroscience (Zuckerman Institute).</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- RESEARCH AGENDA -->
+  <section class="nf-section" id="research-focus">
+    <div class="nf-section-head">
+      <h2 class="nf-section-title">Research Focus</h2>
+      <p class="nf-section-sub">Using probabilistic machine learning, generative modeling, and representation geometry to probe biological computation.</p>
+    </div>
+
+    <div class="nf-pillars">
+      <div class="nf-pillar">
+        <h3>Joint population geometry &amp; circuit coordination</h3>
+        <p>
+          Leading neural population models compress spiking activity into firing rates paired with conditionally independent Poisson emissions, treating each neuron’s trial-to-trial deviations as independent once rates are fixed. I develop coupled generative models directly over discrete spike counts to separate genuine cross-neuron coordination from single-cell rate changes and study how neural circuits organize and reuse shared subspaces across regions, tasks, and behavioral states.
+        </p>
+      </div>
+      <div class="nf-pillar">
+        <h3>Computation amidst—and through—variability</h3>
+        <p>
+          In biological brains, structured computation and neural variability are not cleanly separable. Moving past idealized, noiseless rate limits, I am interested in data-constrained probabilistic models of spiking circuits that capture dispersion, synchrony, and statefulness—asking where neural computation is robust to noise and when stochasticity itself is a functional ingredient of the algorithm.
+        </p>
+      </div>
+    </div>
+
+    <p class="nf-tools-note">
+      <strong>Statistical tools around brain activity:</strong> Uncovering biological circuits also depends on sharpening the bridge between raw measurements and neural theory. I am excited by concrete modeling problems including spike sorting, motion tracking and pose estimation, modeling non-spiking activity, and working through the mathematics linking spiking and rate-based networks.
+    </p>
+  </section>
+
+  <!-- SELECTED RESEARCH & MANUSCRIPTS -->
+  <section class="nf-section" id="research">
+    <div class="nf-section-head nf-section-head-row">
+      <div>
+        <h2 class="nf-section-title">Selected Research &amp; Manuscripts</h2>
+        <p class="nf-section-sub">Neural population modeling, representation geometry, and statistical inference.</p>
+      </div>
+      <a href="/research/" class="nf-text-link">All research details →</a>
+    </div>
+
+    <!-- Featured: NeuroFlow -->
+    <article class="nf-featured-card">
+      <div class="nf-featured-body">
+        <div class="nf-badges">
+          <span class="nf-badge nf-badge-accent">NeurIPS 2026 NeurReps · Findings Track Poster</span>
+          <span class="nf-badge">Single-Author</span>
+        </div>
+        <h3 class="nf-featured-title">
+          <a href="/research/neuroflow/">NeuroFlow: Joint Categorical Flow Matching for Neural Population Activity</a>
+        </h3>
+        <p class="nf-meta-line">
+          <strong>Noah Foster</strong> · Center for Theoretical Neuroscience, Columbia University (Advisor: Liam Paninski)
+        </p>
+        <p class="nf-card-desc">
+          Represents binned neural spike counts as vertices of categorical probability simplices and learns coupled flow-matching transport across neurons, regions, and time via Dirichlet and Fisher–Rao probability paths. Trained across five International Brain Laboratory Neuropixels sessions (3,175 trials, 73 probe-region groups, 2,682 neurons) with position-wise flow times and visibility masks, NeuroFlow supports arbitrary conditional sampling (neuron imputation, forecasting, region-level and no-context generation) and a dequantization-based joint likelihood bound that distinguishes real population activity from circularly shifted surrogates where a matched factorized Poisson baseline is invariant.
+        </p>
+        <div class="nf-card-links">
+          <a href="/research/neuroflow/" class="nf-pill nf-pill-primary">Project Page &amp; Figures</a>
+          <a href="https://openreview.net/forum?id=FyEqsqyx4q" target="_blank" rel="noopener" class="nf-pill">OpenReview</a>
+          <a href="/papers/neuroflow_neurips_2026.pdf" class="nf-pill">Paper PDF</a>
+        </div>
+      </div>
+      <a href="/research/neuroflow/" class="nf-featured-thumb" aria-label="View NeuroFlow figures">
+        <img src="/img/neuroflow/simplex-trajectory.png" alt="NeuroFlow simplex trajectory from Dirichlet noise to a categorical spike-count vertex" loading="lazy" />
+        <span class="nf-thumb-caption">Fig. 1 · Probability-simplex flow trajectory</span>
+      </a>
+    </article>
+
+    <!-- Other research cards -->
+    <div class="nf-project-grid">
+      <article class="nf-project-card">
+        <div class="nf-project-top">
+          <span class="nf-badge">Honors Thesis · 2023–2024</span>
+          <span class="nf-project-inst">Brown University</span>
+        </div>
+        <h3>Representational Alignment and Mapping with Implications for Grounding</h3>
+        <p class="nf-meta-line">Advisor: Ellie Pavlick</p>
+        <p class="nf-card-desc">
+          Investigated what a single linear layer projecting vision embeddings (CLIP/BEiT) into a frozen language model (GPT-J) implies about cross-modal transfer. Path-patching and activation interventions revealed that rather than aligning visual and linguistic features directly, the linear map steers visual latents into unused subspaces to co-opt early language-model circuits before the modalities converge—a lesson in opportunistic circuit reuse that motivates modeling biological circuits directly.
+        </p>
+      </article>
+
+      <article class="nf-project-card">
+        <div class="nf-project-top">
+          <span class="nf-badge">Bayesian Biomedical Modeling · 2024–2025</span>
+          <span class="nf-project-inst">UCSF Memory &amp; Aging Center</span>
+        </div>
+        <h3>Hierarchical Bayesian Disease-Progression Models in Familial FTD</h3>
+        <p class="nf-meta-line">Advisor: John Kornak</p>
+        <p class="nf-card-desc">
+          Implemented and fit hierarchical Bayesian longitudinal disease-progression models in R, Stan, and JAGS (MCMC / Gibbs sampling) to predict symptom onset and track progression in familial frontotemporal dementia, integrating multimodal clinical, neuroimaging, and biomarker data across a multidisciplinary clinical research team.
+        </p>
+      </article>
+
+      <article class="nf-project-card">
+        <div class="nf-project-top">
+          <span class="nf-badge">Interpretability · 2023</span>
+          <span class="nf-project-inst">Brown University</span>
+        </div>
+        <h3>Subnetworks and Superposition</h3>
+        <p class="nf-meta-line">Multimodal vision &amp; language circuits</p>
+        <p class="nf-card-desc">
+          Used continuous sparsification to isolate task-specific subnetworks within polysemantic vision and language neurons at 10× finer density resolution than gradient-based baselines, analyzing how distinct subnetworks within the same neuron support separate semantic functions.
+        </p>
+      </article>
+
+      <article class="nf-project-card">
+        <div class="nf-project-top">
+          <span class="nf-badge">Theoretical Statistics · 2021–2022</span>
+          <span class="nf-project-inst">Brown University</span>
+        </div>
+        <h3>Bounds on Mean Proportional Effects in Log-Linear Models</h3>
+        <p class="nf-meta-line">Advisor: Jonathan Roth</p>
+        <p class="nf-card-desc">
+          Studied identification limitations of log-linear regressions for mean proportional effects and derived alternative estimators characterizing compatible joint distributions of treated and untreated outcomes using the functional delta method, Hadamard and Gateaux differentiation, and Brownian-bridge arguments; implemented in R and Python on unemployment-insurance data.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION & TEACHING -->
+  <section class="nf-section" id="teaching">
+    <div class="nf-two-col">
+      <div>
+        <h2 class="nf-section-title">Education</h2>
+        <div class="nf-timeline">
+          <div class="nf-timeline-item">
+            <div class="nf-timeline-head">
+              <strong>Columbia University</strong>
+              <span>2025 – Dec 2026</span>
+            </div>
+            <p class="nf-timeline-role">Honors M.A. in Statistics</p>
+            <p class="nf-timeline-detail">
+              <em>Selected coursework:</em> Statistical Analysis of Neural Data, Advanced Topics in Theoretical Neuroscience, Theoretical Neuroscience, Probabilistic Models &amp; Machine Learning, LLM Interpretability &amp; Alignment, Theoretical Statistics I, Continual Learning.
+            </p>
+          </div>
+          <div class="nf-timeline-item">
+            <div class="nf-timeline-head">
+              <strong>Brown University</strong>
+              <span>2020 – 2024</span>
+            </div>
+            <p class="nf-timeline-role">Honors B.S. in Mathematics–Computer Science; B.S. in Applied Mathematics · GPA 3.7</p>
+            <p class="nf-timeline-detail">
+              <em>Selected coursework:</em> Information Theory, Computational Probability &amp; Statistics, Mathematical Statistics II, Recent Applications of Probability &amp; Statistics (graduate), Advanced Topics in Deep Learning, Numerical Optimization.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="nf-section-title">Teaching &amp; Community</h2>
+        <div class="nf-timeline">
+          <div class="nf-timeline-item">
+            <div class="nf-timeline-head">
+              <strong>Columbia University</strong>
+              <span>Fall 2025, Fall 2026</span>
+            </div>
+            <p class="nf-timeline-role">Teaching Assistant · Natural Language Processing (John Hewitt)</p>
+            <p class="nf-timeline-detail">
+              Helped develop and teach a course on transformer-based language modeling across two semesters.
+            </p>
+          </div>
+          <div class="nf-timeline-item">
+            <div class="nf-timeline-head">
+              <strong>Brown University</strong>
+              <span>2022 – 2024</span>
+            </div>
+            <p class="nf-timeline-role">Undergraduate Teaching Assistant (classes up to 140 students)</p>
+            <p class="nf-timeline-detail">
+              <em>Machine Learning</em> (Stephen Bach), <em>Computational Linguistics</em> (Ellie Pavlick), <em>Recent Applications of Probability &amp; Statistics</em> (graduate; Stuart Geman), and <em>Information Theory</em> (Cole Graham).
+            </p>
+          </div>
+          <div class="nf-timeline-item">
+            <div class="nf-timeline-head">
+              <strong>Brown University Cycling Team</strong>
+              <span>2021 – 2022</span>
+            </div>
+            <p class="nf-timeline-role">Captain</p>
+            <p class="nf-timeline-detail">
+              Led 20+ riders across practices, regional racing, sponsorships, fundraising, and university partnerships.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS & CONTACT -->
+  <section class="nf-section nf-footer-band" id="contact">
+    <div class="nf-skills-row">
+      <div>
+        <h2 class="nf-section-label">Technical Toolkit</h2>
+        <p class="nf-skills-text">
+          <strong>Languages:</strong> Python, R, C, MATLAB, Bash, SQL &nbsp;·&nbsp;
+          <strong>ML &amp; Scientific Computing:</strong> PyTorch, NumPy, SciPy, pandas, scikit-learn, Hugging Face &nbsp;·&nbsp;
+          <strong>Probabilistic Modeling:</strong> Stan, JAGS &nbsp;·&nbsp;
+          <strong>Infrastructure:</strong> Git, Docker, Slurm, AWS
+        </p>
+      </div>
+      <div class="nf-contact-box">
+        <h2 class="nf-section-label">Contact</h2>
+        <p>
+          <a href="mailto:n.foster@columbia.edu">n.foster@columbia.edu</a><br/>
+          <a href="https://github.com/noahmfoster" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/noah-foster-92b156133" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="/cv/">Curriculum Vitae</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+{{ end }}
