@@ -14,7 +14,7 @@
     {{- if .Params.links }}
     <div class="nf-actions nf-paper-links">
       {{- range .Params.links }}
-      <a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }} class="nf-btn{{ if .primary }} nf-btn-primary{{ end }}">{{ .name }}</a>
+      <a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}{{ with .event }} data-umami-event="{{ . }}"{{ end }} class="nf-btn{{ if .primary }} nf-btn-primary{{ end }}">{{ .name }}</a>
       {{- end }}
     </div>
     {{- end }}

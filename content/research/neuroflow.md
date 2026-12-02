@@ -9,9 +9,11 @@ links:
   - name: "Paper PDF"
     url: "/papers/neuroflow_neurips_2026.pdf"
     primary: true
+    event: "neuroflow-pdf"
   - name: "OpenReview"
     url: "https://openreview.net/forum?id=FyEqsqyx4q"
     external: true
+    event: "neuroflow-openreview"
   - name: "All Research"
     url: "/research/"
 ---
